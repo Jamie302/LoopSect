@@ -1,0 +1,6 @@
+{
+  "name": "LoopCast Studio",
+  "description": "24/7 live streaming studio with multi-track video editing tools, cross-platform stream linking for YouTube, TikTok, and Spotify, automated moderation, analytics, and monetization controls.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
