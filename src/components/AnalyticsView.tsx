@@ -17,8 +17,10 @@ import {
   SponsorOverlay,
   StreamDestination,
   StudioScene,
+  PlatformId,
 } from '../types';
 import { ANALYTICS_SERIES, PEAK_HOURS_DATA, REVENUE_BREAKDOWN } from '../data/seedData';
+import { LiveViewersApiPanel, ViewersApiSnapshot } from './LiveViewersApiPanel';
 
 interface AnalyticsViewProps {
   isLive: boolean;
@@ -29,6 +31,9 @@ interface AnalyticsViewProps {
   transactions: LedgerTransaction[];
   adBreakActiveSec: number;
   adsDisabled?: boolean;
+  viewersSnapshot: ViewersApiSnapshot | null;
+  onRefreshViewers: () => Promise<void>;
+  onPushViewerUpdate: (platform: PlatformId, viewers: number) => Promise<void>;
   onUpdateMonetization: (patch: Partial<MonetizationConfig>) => void;
   onUpdateSponsor: (patch: Partial<SponsorOverlay>) => void;
   onTriggerAdBreak: () => void;
@@ -47,6 +52,9 @@ export function AnalyticsView({
   transactions,
   adBreakActiveSec,
   adsDisabled = false,
+  viewersSnapshot,
+  onRefreshViewers,
+  onPushViewerUpdate,
   onUpdateMonetization,
   onUpdateSponsor,
   onTriggerAdBreak,
@@ -305,6 +313,13 @@ export function AnalyticsView({
               </table>
             </div>
           </section>
+
+          <LiveViewersApiPanel
+            snapshot={viewersSnapshot}
+            onRefresh={onRefreshViewers}
+            onPushUpdate={onPushViewerUpdate}
+            onNotify={onNotify}
+          />
         </div>
       )}
 

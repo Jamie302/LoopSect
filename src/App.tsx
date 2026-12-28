@@ -10,6 +10,7 @@ import {
   MonetizationConfig,
   ParentalControls,
   PlatformId,
+  SavedPaymentCard,
   ScheduleSlot,
   SponsorOverlay,
   StreamBridgeLink,
@@ -29,6 +30,9 @@ import { ModerationView } from './components/ModerationView';
 import { AnalyticsView } from './components/AnalyticsView';
 import { AccountView } from './components/AccountView';
 import { hashPin } from './components/ParentalControlsPanel';
+import { PWAInstallButton } from './components/PWAInstallButton';
+import { PlayStoreListingModal } from './components/PlayStoreListingModal';
+import type { ViewersApiSnapshot } from './components/LiveViewersApiPanel';
 import { useAuth } from './contexts/AuthContext';
 
 const STORAGE_KEY = 'loopcast_studio_state_v1';
@@ -43,6 +47,21 @@ function loadInitialState(): AppState {
     const scenes = (parsed.scenes ?? INITIAL_STATE.scenes).filter(
       (s) => !s.isVideo && !s.imageUrl.startsWith('blob:')
     );
+    const safeCards: SavedPaymentCard[] = Array.isArray(parsed.paymentCards)
+      ? parsed.paymentCards
+          .filter((c): c is SavedPaymentCard => Boolean(c && typeof c.id === 'string' && typeof c.last4 === 'string'))
+          .map((c) => ({
+            id: c.id,
+            brand: c.brand,
+            last4: c.last4.replace(/\D/g, '').slice(-4),
+            expMonth: String(c.expMonth || '').slice(0, 2),
+            expYear: String(c.expYear || '').slice(0, 2),
+            cardholderName: String(c.cardholderName || '').slice(0, 80),
+            billingPostal: String(c.billingPostal || '').slice(0, 16),
+            isDefault: Boolean(c.isDefault),
+            addedAt: String(c.addedAt || ''),
+          }))
+      : INITIAL_STATE.paymentCards;
     return {
       ...INITIAL_STATE,
       ...parsed,
@@ -52,6 +71,7 @@ function loadInitialState(): AppState {
         ...INITIAL_STATE.parentalControls,
         ...parsed.parentalControls,
       },
+      paymentCards: safeCards,
       scenes: scenes.length > 0 ? scenes : INITIAL_STATE.scenes,
       adBreakActiveSec: 0,
     };
@@ -66,13 +86,81 @@ export default function App() {
   const [editorToolTab, setEditorToolTab] = useState<ToolTab>('media');
   const [accountInitialTab, setAccountInitialTab] = useState<'account' | 'settings'>('account');
   const [pinModalOpen, setPinModalOpen] = useState(false);
+  const [playListingOpen, setPlayListingOpen] = useState(false);
   const [broadcastPinEntry, setBroadcastPinEntry] = useState('');
   const [broadcastPinError, setBroadcastPinError] = useState<string | null>(null);
+  const [viewersSnapshot, setViewersSnapshot] = useState<ViewersApiSnapshot | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
   const notify = useCallback((message: string) => {
     setToast(message);
   }, []);
+
+  const applyViewersSnapshot = useCallback((snap: ViewersApiSnapshot) => {
+    setViewersSnapshot(snap);
+    setState((prev) => ({
+      ...prev,
+      destinations: prev.destinations.map((d) => {
+        const live = snap.platforms[d.id];
+        if (!live || live.source === 'idle') return d;
+        return { ...d, viewers: live.viewers };
+      }),
+    }));
+  }, []);
+
+  const refreshViewers = useCallback(async () => {
+    try {
+      const resp = await fetch('/api/viewers', { credentials: 'include' });
+      if (!resp.ok) return;
+      const snap = (await resp.json()) as ViewersApiSnapshot;
+      applyViewersSnapshot(snap);
+    } catch {
+      // Ignore transient network errors
+    }
+  }, [applyViewersSnapshot]);
+
+  const pushViewerUpdate = useCallback(
+    async (platform: PlatformId, viewers: number) => {
+      try {
+        const resp = await fetch('/api/viewers', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ platform, viewers }),
+        });
+        const data = (await resp.json()) as ViewersApiSnapshot & { error?: string };
+        if (!resp.ok) {
+          notify(data.error || 'Could not update viewer count.');
+          return;
+        }
+        applyViewersSnapshot(data);
+        notify(`Updated ${platform} live count to ${viewers.toLocaleString()}.`);
+      } catch {
+        notify('Unable to reach Viewers API right now.');
+      }
+    },
+    [applyViewersSnapshot, notify]
+  );
+
+  // Subscribe to real-time Viewers API updates via Server-Sent Events
+  useEffect(() => {
+    void refreshViewers();
+    if (typeof EventSource === 'undefined') return;
+    const es = new EventSource('/api/viewers/stream');
+    const onViewers = (e: Event) => {
+      try {
+        const data = JSON.parse((e as MessageEvent<string>).data) as ViewersApiSnapshot;
+        applyViewersSnapshot(data);
+      } catch {
+        // Ignore malformed event payloads
+      }
+    };
+    es.addEventListener('viewers', onViewers);
+    return () => {
+      es.removeEventListener('viewers', onViewers);
+      es.close();
+    };
+  }, [applyViewersSnapshot, refreshViewers]);
 
   useEffect(() => {
     if (!toast) return;
@@ -541,6 +629,9 @@ export default function App() {
             adsDisabled={
               state.parentalControls.enabled && state.parentalControls.disableDonationsAndAds
             }
+            viewersSnapshot={viewersSnapshot}
+            onRefreshViewers={refreshViewers}
+            onPushViewerUpdate={pushViewerUpdate}
             onUpdateMonetization={(patch: Partial<MonetizationConfig>) =>
               setState((p) => ({
                 ...p,
@@ -558,9 +649,44 @@ export default function App() {
         {state.activeView === 'account' && (
           <AccountView
             parentalControls={state.parentalControls}
+            paymentCards={state.paymentCards}
             liveElapsedSec={state.liveElapsedSec}
             initialSubTab={accountInitialTab}
             onUpdateParentalControls={handleUpdateParentalControls}
+            onAddPaymentCard={(card) =>
+              setState((p) => {
+                const newCard: SavedPaymentCard = {
+                  id: `card-${Date.now()}`,
+                  brand: card.brand,
+                  last4: card.last4.replace(/\D/g, '').slice(-4),
+                  expMonth: card.expMonth,
+                  expYear: card.expYear,
+                  cardholderName: card.cardholderName.slice(0, 80),
+                  billingPostal: card.billingPostal.slice(0, 16),
+                  isDefault: p.paymentCards.length === 0,
+                  addedAt: new Date().toISOString().slice(0, 10),
+                };
+                return { ...p, paymentCards: [...p.paymentCards, newCard] };
+              })
+            }
+            onRemovePaymentCard={(id) =>
+              setState((p) => {
+                const remaining = p.paymentCards.filter((c) => c.id !== id);
+                if (remaining.length > 0 && !remaining.some((c) => c.isDefault)) {
+                  remaining[0] = { ...remaining[0], isDefault: true };
+                }
+                return { ...p, paymentCards: remaining };
+              })
+            }
+            onSetDefaultPaymentCard={(id) =>
+              setState((p) => ({
+                ...p,
+                paymentCards: p.paymentCards.map((c) => ({
+                  ...c,
+                  isDefault: c.id === id,
+                })),
+              }))
+            }
             onNotify={notify}
             onContinueToStudio={() => setState((p) => ({ ...p, activeView: 'studio' }))}
           />
@@ -569,15 +695,25 @@ export default function App() {
 
       <footer className="border-t border-[#232934] bg-[#0B0D10] py-4 px-4 sm:px-6 mt-8">
         <div className="mx-auto max-w-[1440px] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#667085]">
-          <span>LoopCast Studio · 24/7 broadcast control &amp; video editor</span>
-          <div className="flex items-center gap-4">
+          <span>
+            LoopCast Studio · Developer: <span className="text-[#98A2B3]">Djamila Djibril</span> · Free, no charge
+          </span>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <PWAInstallButton />
+            <button
+              type="button"
+              onClick={() => setPlayListingOpen(true)}
+              className="text-[#98A2B3] hover:text-[#F1F4F8] transition-colors whitespace-nowrap"
+            >
+              Google Play Listing
+            </button>
             <button
               type="button"
               onClick={() => {
                 setAccountInitialTab('settings');
                 setState((p) => ({ ...p, activeView: 'account' }));
               }}
-              className="text-[#98A2B3] hover:text-[#F1F4F8] transition-colors"
+              className="text-[#98A2B3] hover:text-[#F1F4F8] transition-colors whitespace-nowrap"
             >
               Settings &amp; Parental Controls
             </button>
@@ -588,13 +724,19 @@ export default function App() {
                 setState(INITIAL_STATE);
                 notify('Studio workspace reset to default scenes.');
               }}
-              className="text-[#98A2B3] hover:text-[#F1F4F8] transition-colors"
+              className="text-[#98A2B3] hover:text-[#F1F4F8] transition-colors whitespace-nowrap"
             >
               Reset Studio Data
             </button>
           </div>
         </div>
       </footer>
+
+      <PlayStoreListingModal
+        open={playListingOpen}
+        onClose={() => setPlayListingOpen(false)}
+        onNotify={notify}
+      />
 
       {pinModalOpen && (
         <div

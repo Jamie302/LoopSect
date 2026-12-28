@@ -204,6 +204,20 @@ export interface ParentalControls {
   dailyLimitMinutes: number;
 }
 
+export type CardBrand = 'Visa' | 'Mastercard' | 'Amex' | 'Discover' | 'Card';
+
+export interface SavedPaymentCard {
+  id: string;
+  brand: CardBrand;
+  last4: string;
+  expMonth: string;
+  expYear: string;
+  cardholderName: string;
+  billingPostal: string;
+  isDefault: boolean;
+  addedAt: string;
+}
+
 export interface AppState {
   activeView: ViewId;
   isLive: boolean;
@@ -225,4 +239,5 @@ export interface AppState {
   transactions: LedgerTransaction[];
   adBreakActiveSec: number;
   parentalControls: ParentalControls;
+  paymentCards: SavedPaymentCard[];
 }

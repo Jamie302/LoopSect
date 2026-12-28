@@ -40,6 +40,7 @@ export const INITIAL_STATE: AppState = {
     requirePinForStreamKeys: false,
     dailyLimitMinutes: 0,
   },
+  paymentCards: [],
   bridgeLinks: [
     {
       id: 'bridge-studio-yt',

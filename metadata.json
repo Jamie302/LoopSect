@@ -1,6 +1,6 @@
 {
   "name": "LoopCast Studio",
-  "description": "24/7 live streaming studio with multi-track video editing tools, cross-platform stream linking for YouTube, TikTok, and Spotify, automated moderation, analytics, and monetization controls.",
+  "description": "Free 24/7 live streaming studio and multi-track video editor developed by Djamila Djibril (free, no charge). Link YouTube, TikTok, and Spotify with video filters, local image generation, automated moderation, analytics, monetization controls, and parental controls.",
   "requestFramePermissions": ["camera", "microphone"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

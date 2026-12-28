@@ -2,9 +2,8 @@ import 'dotenv/config';
 import path from 'node:path';
 import express from 'express';
 import cookieParser from 'cookie-parser';
-import { createServer as createViteServer } from 'vite';
 import {
-  OAuthProvider,
+  type OAuthProvider,
   SESSION_COOKIE_NAME,
   STATE_COOKIE_NAME,
   consumeOAuthState,
@@ -16,6 +15,11 @@ import {
   renderOAuthCallbackHtml,
   saveProviderSession,
 } from './server/oauthHelpers.ts';
+import {
+  handleGetViewers,
+  handleStreamViewers,
+  handleUpdateViewers,
+} from './server/viewersApi.ts';
 
 const VALID_PROVIDERS: OAuthProvider[] = ['spotify', 'youtube', 'tiktok'];
 
@@ -357,13 +361,24 @@ app.post('/api/streams/test-link', (req, res) => {
   });
 });
 
+// 7. Live Viewers API (GET snapshot, POST update, GET SSE stream)
+app.get('/api/viewers', (req, res) => {
+  void handleGetViewers(req, res, SESSION_COOKIE_NAME);
+});
+app.post('/api/viewers', handleUpdateViewers);
+app.get('/api/viewers/stream', handleStreamViewers);
+
 async function startServer() {
   const port = Number(process.env['PORT'] || 3000);
   if (process.env['NODE_ENV'] !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({ server: { middlewareMode: true }, appType: 'spa' });
     app.use(vite.middlewares);
   } else {
     const distPath = path.resolve('dist');
+    app.get('/.well-known/assetlinks.json', (_req, res) => {
+      res.type('application/json').sendFile(path.join(distPath, '.well-known', 'assetlinks.json'));
+    });
     app.use(express.static(distPath));
     app.get(/.*/, (_req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));

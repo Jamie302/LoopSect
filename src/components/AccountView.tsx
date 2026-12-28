@@ -2,14 +2,19 @@ import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Eye, EyeOff, LogOut, Mail, ShieldCheck, User } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { HOST_AVATAR_URL } from '../data/seedData';
-import { ParentalControls } from '../types';
+import { ParentalControls, SavedPaymentCard } from '../types';
 import { ParentalControlsPanel } from './ParentalControlsPanel';
+import { PaymentMethodsPanel } from './PaymentMethodsPanel';
 
 interface AccountViewProps {
   parentalControls: ParentalControls;
+  paymentCards: SavedPaymentCard[];
   liveElapsedSec: number;
   initialSubTab?: 'account' | 'settings';
   onUpdateParentalControls: (patch: Partial<ParentalControls>) => void;
+  onAddPaymentCard: (card: Omit<SavedPaymentCard, 'id' | 'addedAt' | 'isDefault'>) => void;
+  onRemovePaymentCard: (id: string) => void;
+  onSetDefaultPaymentCard: (id: string) => void;
   onNotify: (msg: string) => void;
   onContinueToStudio: () => void;
 }
@@ -79,9 +84,13 @@ function MicrosoftIcon() {
 
 export function AccountView({
   parentalControls,
+  paymentCards,
   liveElapsedSec,
   initialSubTab = 'account',
   onUpdateParentalControls,
+  onAddPaymentCard,
+  onRemovePaymentCard,
+  onSetDefaultPaymentCard,
   onNotify,
   onContinueToStudio,
 }: AccountViewProps) {
@@ -130,11 +139,11 @@ export function AccountView({
     <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#232934] pb-4">
       <div>
         <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#F1F4F8]">
-          {subTab === 'settings' ? 'Settings & Parental Controls' : 'Creator Account'}
+          {subTab === 'settings' ? 'Settings' : 'Creator Account'}
         </h1>
         <p className="text-xs text-[#98A2B3] mt-0.5">
           {subTab === 'settings'
-            ? 'Manage safety ratings, PIN locks, chat filters, and daily streaming limits.'
+            ? 'Manage saved payment card details, safety ratings, PIN locks, and daily limits.'
             : 'Sign in or register with Google, Microsoft, or any email address.'}
         </p>
       </div>
@@ -170,8 +179,17 @@ export function AccountView({
   if (subTab === 'settings') {
     return (
       <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6">
-        <div className="mx-auto max-w-4xl">
+        <div className="mx-auto max-w-4xl space-y-6">
           {tabSwitcher}
+          <div className="rounded-lg border border-[#232934] bg-[#111419] p-6 sm:p-8">
+            <PaymentMethodsPanel
+              cards={paymentCards}
+              onAddCard={onAddPaymentCard}
+              onRemoveCard={onRemovePaymentCard}
+              onSetDefaultCard={onSetDefaultPaymentCard}
+              onNotify={onNotify}
+            />
+          </div>
           <div className="rounded-lg border border-[#232934] bg-[#111419] p-6 sm:p-8">
             <ParentalControlsPanel
               controls={parentalControls}
