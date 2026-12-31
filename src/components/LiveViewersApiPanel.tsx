@@ -44,7 +44,7 @@ export function LiveViewersApiPanel({
   const origin = typeof window !== 'undefined' ? window.location.origin : '';
   const endpoints = [
     { method: 'GET', path: '/api/viewers', note: 'Fetch current viewer counts' },
-    { method: 'POST', path: '/api/viewers', note: 'Report live count for youtube, tiktok, or spotify' },
+    { method: 'POST', path: '/api/viewers', note: 'Report live count for youtube, tiktok, spotify, or kick' },
     { method: 'GET', path: '/api/viewers/stream', note: 'Real-time Server-Sent Events stream' },
   ];
 
@@ -90,7 +90,7 @@ export function LiveViewersApiPanel({
         <div>
           <h2 className="text-base font-semibold text-[#F1F4F8]">Live Viewers API</h2>
           <p className="text-xs text-[#98A2B3]">
-            Read or push real-time viewer counts across YouTube, TikTok, and Spotify. Counts stay in memory only and reset when the server restarts.
+            Read or push real-time viewer counts across YouTube, TikTok, Spotify, and Kick. Counts stay in memory only and reset when the server restarts.
           </p>
         </div>
         <button
@@ -138,8 +138,8 @@ export function LiveViewersApiPanel({
 
       {/* Per-Platform Live Feed Status + Quick Update Form */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
-        <div className="lg:col-span-7 grid grid-cols-3 gap-3">
-          {(['youtube', 'tiktok', 'spotify'] as PlatformId[]).map((id) => {
+        <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {(['youtube', 'tiktok', 'spotify', 'kick'] as PlatformId[]).map((id) => {
             const rec = snapshot?.platforms[id];
             return (
               <div key={id} className="rounded-md border border-[#232934] bg-[#0B0D10] p-3 space-y-1">
@@ -169,6 +169,7 @@ export function LiveViewersApiPanel({
               <option value="youtube">YouTube</option>
               <option value="tiktok">TikTok</option>
               <option value="spotify">Spotify</option>
+              <option value="kick">Kick</option>
             </select>
           </div>
           <div className="sm:col-span-4 space-y-1">

@@ -235,7 +235,7 @@ export function ImageGeneratorModal({
     const url = canvasRef.current.toDataURL('image/png');
     const a = document.createElement('a');
     a.href = url;
-    a.download = `loopcast-scene-${styleId}-${seed}.png`;
+    a.download = `jamiestra-scene-${styleId}-${seed}.png`;
     a.click();
   };
 

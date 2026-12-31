@@ -255,7 +255,7 @@ export function AccountView({
               type="button"
               onClick={async () => {
                 await logout();
-                onNotify('Signed out of LoopCast Studio.');
+                onNotify('Signed out of Jamiestra Studio.');
               }}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-[#2C3442] bg-[#171B22] text-[#F1F4F8] hover:bg-[#232934] whitespace-nowrap shrink-0"
             >
@@ -413,7 +413,7 @@ export function AccountView({
         onNotify('Account created. Check your email to verify your address.');
       } else {
         await signInWithEmail(email, password);
-        onNotify('Welcome back to LoopCast Studio.');
+        onNotify('Welcome back to Jamiestra Studio.');
       }
     } catch (err) {
       setError(formatAuthError(err));
@@ -449,7 +449,7 @@ export function AccountView({
         <div className="hidden lg:flex lg:col-span-5 relative flex-col justify-between p-8 bg-[#07090C] border-r border-[#232934]">
           <img
             src="/src/assets/images/studio_lofi_desk_1798393890535.jpg"
-            alt="LoopCast 24/7 studio broadcast desk"
+            alt="Jamiestra 24/7 studio broadcast desk"
             referrerPolicy="no-referrer"
             className="absolute inset-0 h-full w-full object-cover opacity-50"
           />
@@ -458,7 +458,7 @@ export function AccountView({
             className="absolute inset-0 bg-gradient-to-t from-[#07090C] via-[#07090C]/70 to-[#07090C]/40"
           />
           <div className="relative z-10 font-display text-lg font-bold tracking-tight text-white">
-            LoopCast Studio
+            Jamiestra Studio
           </div>
           <div className="relative z-10 space-y-2">
             <h2 className="text-2xl font-semibold text-white leading-tight">

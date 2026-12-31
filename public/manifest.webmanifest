@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "LoopCast Studio",
-  "short_name": "LoopCast",
+  "name": "Jamiestra Studio",
+  "short_name": "Jamiestra",
   "description": "Free 24/7 live streaming studio & multi-track video editor by Djamila Djibril. No charge. Link YouTube, TikTok, and Spotify with automated moderation, video filters, local image generation, analytics, and parental controls.",
   "start_url": "/",
   "scope": "/",

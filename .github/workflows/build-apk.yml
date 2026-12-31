@@ -1,0 +1,109 @@
+name: Build Android APK (Jamiestra Studio)
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_url:
+        description: 'Published HTTPS URL of Jamiestra Studio'
+        required: true
+        default: 'https://ais-pre-edjl2c26yx4tmn5eam2oxl-1058974303734.europe-west2.run.app'
+      version_name:
+        description: 'App version name (e.g. 1.0.0)'
+        required: false
+        default: '1.0.0'
+      version_code:
+        description: 'Integer version code (increment for every store update)'
+        required: false
+        default: '1'
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Bubblewrap CLI
+        run: npm install -g @bubblewrap/cli
+
+      - name: Configure twa-manifest.json for target URL
+        env:
+          INPUT_URL: ${{ github.event.inputs.app_url }}
+          INPUT_VERSION_NAME: ${{ github.event.inputs.version_name }}
+          INPUT_VERSION_CODE: ${{ github.event.inputs.version_code }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const rawUrl = process.env.INPUT_URL.replace(/\/+$/, "");
+            const parsed = new URL(rawUrl);
+            const manifest = JSON.parse(fs.readFileSync("twa-manifest.json", "utf8"));
+            manifest.host = parsed.host;
+            manifest.iconUrl = rawUrl + "/pwa-512x512.png";
+            manifest.maskableIconUrl = rawUrl + "/pwa-maskable-512x512.png";
+            manifest.webManifestUrl = rawUrl + "/manifest.webmanifest";
+            manifest.appVersionName = process.env.INPUT_VERSION_NAME || "1.0.0";
+            manifest.appVersionCode = Number(process.env.INPUT_VERSION_CODE || "1");
+            manifest.appVersion = String(manifest.appVersionCode);
+            fs.writeFileSync("twa-manifest.json", JSON.stringify(manifest, null, 2));
+          '
+
+      - name: Prepare signing keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android.keystore
+            echo "BUBBLEWRAP_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> $GITHUB_ENV
+            echo "BUBBLEWRAP_KEY_PASSWORD=$KEY_PASSWORD" >> $GITHUB_ENV
+          else
+            # Generates a fresh signing key for this build.
+            # Save your own keystore as repo secrets before publishing updates to Uptodown or Google Play.
+            TEMP_PASS="jamiestra$(date +%s)"
+            keytool -genkeypair -v \
+              -keystore android.keystore \
+              -alias jamiestra \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$TEMP_PASS" -keypass "$TEMP_PASS" \
+              -dname "CN=Jamiestra Studio, O=Djamila Djibril, C=US"
+            echo "BUBBLEWRAP_KEYSTORE_PASSWORD=$TEMP_PASS" >> $GITHUB_ENV
+            echo "BUBBLEWRAP_KEY_PASSWORD=$TEMP_PASS" >> $GITHUB_ENV
+          fi
+
+      - name: Build signed APK and AAB
+        env:
+          BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ env.BUBBLEWRAP_KEYSTORE_PASSWORD }}
+          BUBBLEWRAP_KEY_PASSWORD: ${{ env.BUBBLEWRAP_KEY_PASSWORD }}
+        run: |
+          yes | bubblewrap update --skipVersionUpgrade || true
+          bubblewrap build --skipPwaValidation
+
+      - name: Upload signed APK (for Android install & Uptodown)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Jamiestra-Studio-APK
+          path: app-release-signed.apk
+          if-no-files-found: error
+
+      - name: Upload signed AAB (for Google Play)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Jamiestra-Studio-AAB
+          path: app-release-bundle.aab
+          if-no-files-found: warn

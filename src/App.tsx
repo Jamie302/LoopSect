@@ -29,6 +29,7 @@ import { StreamsView } from './components/StreamsView';
 import { ModerationView } from './components/ModerationView';
 import { AnalyticsView } from './components/AnalyticsView';
 import { AccountView } from './components/AccountView';
+import { WikiView } from './components/WikiView';
 import { hashPin } from './components/ParentalControlsPanel';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { PlayStoreListingModal } from './components/PlayStoreListingModal';
@@ -62,9 +63,17 @@ function loadInitialState(): AppState {
             addedAt: String(c.addedAt || ''),
           }))
       : INITIAL_STATE.paymentCards;
+    const savedDestinations = Array.isArray(parsed.destinations)
+      ? parsed.destinations
+      : INITIAL_STATE.destinations;
+    const missingDestinations = INITIAL_STATE.destinations.filter(
+      (def) => !savedDestinations.some((d) => d.id === def.id)
+    );
+    const destinations = [...savedDestinations, ...missingDestinations];
     return {
       ...INITIAL_STATE,
       ...parsed,
+      destinations,
       primarySource: parsed.primarySource ?? INITIAL_STATE.primarySource,
       bridgeLinks: parsed.bridgeLinks ?? INITIAL_STATE.bridgeLinks,
       parentalControls: {
@@ -691,22 +700,50 @@ export default function App() {
             onContinueToStudio={() => setState((p) => ({ ...p, activeView: 'studio' }))}
           />
         )}
+
+        {state.activeView === 'wiki' && (
+          <WikiView
+            onNavigate={(view, opts) => {
+              if (view === 'account' && opts?.accountTab) {
+                setAccountInitialTab(opts.accountTab);
+              }
+              setState((p) => ({ ...p, activeView: view }));
+            }}
+            onOpenStoreListings={() => setPlayListingOpen(true)}
+            onNotify={notify}
+          />
+        )}
       </main>
 
       <footer className="border-t border-[#232934] bg-[#0B0D10] py-4 px-4 sm:px-6 mt-8">
         <div className="mx-auto max-w-[1440px] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#667085]">
           <span>
-            LoopCast Studio · Developer: <span className="text-[#98A2B3]">Djamila Djibril</span> · Free, no charge
+            Jamiestra Studio · Developer: <span className="text-[#98A2B3]">Djamila Djibril</span> · Free, no charge
           </span>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <PWAInstallButton />
             <button
               type="button"
+              onClick={() => setState((p) => ({ ...p, activeView: 'wiki' }))}
+              className="text-[#98A2B3] hover:text-[#F1F4F8] transition-colors whitespace-nowrap"
+            >
+              Wiki
+            </button>
+            <button
+              type="button"
               onClick={() => setPlayListingOpen(true)}
               className="text-[#98A2B3] hover:text-[#F1F4F8] transition-colors whitespace-nowrap"
             >
-              Google Play Listing
+              Store Listings
             </button>
+            <a
+              href="/privacy.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#98A2B3] hover:text-[#F1F4F8] transition-colors whitespace-nowrap"
+            >
+              Privacy &amp; Terms
+            </a>
             <button
               type="button"
               onClick={() => {

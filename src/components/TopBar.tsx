@@ -15,6 +15,7 @@ const NAV_ITEMS: { id: ViewId; label: string }[] = [
   { id: 'moderation', label: 'Moderation' },
   { id: 'analytics', label: 'Analytics' },
   { id: 'account', label: 'Account' },
+  { id: 'wiki', label: 'Wiki' },
 ];
 
 export function TopBar({
@@ -32,7 +33,7 @@ export function TopBar({
           onClick={() => onSelectView('studio')}
           className="font-display text-lg font-bold tracking-tight text-[#F1F4F8] whitespace-nowrap shrink-0 transition-opacity hover:opacity-85"
         >
-          LoopCast
+          Jamiestra
         </button>
 
         <nav aria-label="Primary" className="hidden md:flex items-center gap-7">

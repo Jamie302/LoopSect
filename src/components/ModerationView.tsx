@@ -17,6 +17,7 @@ const PLATFORM_LABEL: Record<PlatformId, string> = {
   youtube: 'YouTube',
   tiktok: 'TikTok',
   spotify: 'Spotify',
+  kick: 'Kick',
 };
 
 const ACTION_LABEL: Record<ModerationAction, { text: string; className: string }> = {
@@ -146,6 +147,7 @@ export function ModerationView({
                 <option value="youtube">YouTube</option>
                 <option value="tiktok">TikTok</option>
                 <option value="spotify">Spotify</option>
+                <option value="kick">Kick</option>
               </select>
               <input
                 type="text"

@@ -1,9 +1,9 @@
-# Google Play Store Listing — LoopCast Studio
+# Google Play Store Listing — Jamiestra Studio
 
 ## Store Metadata
-- **App Name:** LoopCast Studio
+- **App Name:** Jamiestra Studio
 - **Developer Name:** Djamila Djibril
-- **Package ID (suggested):** `com.djamiladjibril.loopcaststudio`
+- **Package ID (suggested):** `com.djamiladjibril.jamiestra`
 - **Price:** Free — No charge ($0.00)
 - **In-App Purchases:** None (free app, no subscription required)
 - **Category:** Video Players & Editors / Music & Audio
@@ -20,10 +20,10 @@ Free 24/7 live streaming studio & video editor by Djamila Djibril. No charge.
 
 ## Full Description
 ```
-LoopCast Studio — Free 24/7 Live Streaming Studio & Video Editor
+Jamiestra Studio — Free 24/7 Live Streaming Studio & Video Editor
 Developed by Djamila Djibril • Free, no charge
 
-Run a continuous 24/7 broadcast and edit videos from one clean workspace. LoopCast Studio brings together live stream controls, multi-track editing, cross-platform stream links, automated chat moderation, analytics, and parental controls—completely free to download and use with no charge.
+Run a continuous 24/7 broadcast and edit videos from one clean workspace. Jamiestra Studio brings together live stream controls, multi-track editing, cross-platform stream links, automated chat moderation, analytics, and parental controls—completely free to download and use with no charge.
 
 KEY FEATURES
 • 24/7 Live Streaming Studio: Program monitor, auto-looping scene playlists, camera support, live audio mixer with auto-ducking, sponsor banners, and WebM clip recording.
@@ -47,7 +47,7 @@ AI Studio cannot log into your Google Play Developer account or upload `.aab` bu
 
 1. **Create a Google Play Developer Account** at [play.google.com/console](https://play.google.com/console) (one-time $25 registration fee charged by Google).
 2. **Package the PWA as an Android App Bundle (`.aab`):**
-   - **Easiest option (no command line):** Go to [pwabuilder.com](https://www.pwabuilder.com/), paste your published HTTPS app URL, select **Android**, set Package ID to `com.djamiladjibril.loopcaststudio`, App Name to `LoopCast Studio`, and download the signed `.aab` package.
+   - **Easiest option (no command line):** Go to [pwabuilder.com](https://www.pwabuilder.com/), paste your published HTTPS app URL, select **Android**, set Package ID to `com.djamiladjibril.jamiestra`, App Name to `Jamiestra Studio`, and download the signed `.aab` package.
    - **CLI option (Bubblewrap):**
      ```bash
      npm install -g @bubblewrap/cli
@@ -56,7 +56,7 @@ AI Studio cannot log into your Google Play Developer account or upload `.aab` bu
      ```
 3. **Verify Full-Screen Mode (Optional but Recommended):** Copy your Google Play App Signing SHA-256 fingerprint into `public/.well-known/assetlinks.json` and republish so the app launches full-screen without a browser bar.
 4. **Create Your Listing in Google Play Console:**
-   - Set **App Name** to `LoopCast Studio` and **Developer Name** to `Djamila Djibril`.
+   - Set **App Name** to `Jamiestra Studio` and **Developer Name** to `Djamila Djibril`.
    - Under **App pricing**, select **Free** (no charge).
    - Paste the **Short Description** and **Full Description** above.
    - Upload your 512×512 icon (`public/pwa-512x512.png`), screenshots, and privacy policy URL.

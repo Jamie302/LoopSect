@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 
-export type OAuthProvider = 'spotify' | 'youtube' | 'tiktok';
+export type OAuthProvider = 'spotify' | 'youtube' | 'tiktok' | 'kick';
 
 const STATE_TTL_MS = 10 * 60 * 1000; // 10 minutes
 const MAX_PENDING_STATES = 1000;
@@ -182,7 +182,7 @@ export function renderOAuthCallbackHtml(
 
   return `<!doctype html>
 <html>
-  <head><meta charset="utf-8" /><title>LoopCast Account Link</title></head>
+  <head><meta charset="utf-8" /><title>Jamiestra Account Link</title></head>
   <body style="background:#0b0d10;color:#f1f4f8;font-family:sans-serif;padding:24px;">
     <script>
       (function () {

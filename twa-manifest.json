@@ -1,0 +1,42 @@
+{
+  "packageId": "com.djamiladjibril.jamiestra",
+  "host": "ais-pre-edjl2c26yx4tmn5eam2oxl-1058974303734.europe-west2.run.app",
+  "name": "Jamiestra Studio",
+  "launcherName": "Jamiestra",
+  "display": "standalone",
+  "themeColor": "#0B0D10",
+  "themeColorDark": "#0B0D10",
+  "navigationColor": "#0B0D10",
+  "navigationColorDark": "#0B0D10",
+  "navigationDividerColor": "#0B0D10",
+  "navigationDividerColorDark": "#0B0D10",
+  "backgroundColor": "#0B0D10",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://ais-pre-edjl2c26yx4tmn5eam2oxl-1058974303734.europe-west2.run.app/pwa-512x512.png",
+  "maskableIconUrl": "https://ais-pre-edjl2c26yx4tmn5eam2oxl-1058974303734.europe-west2.run.app/pwa-maskable-512x512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "jamiestra"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://ais-pre-edjl2c26yx4tmn5eam2oxl-1058974303734.europe-west2.run.app/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "minSdkVersion": 21,
+  "orientation": "default",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "appVersion": "1"
+}

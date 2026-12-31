@@ -436,7 +436,7 @@ export function EditorView({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `loopcast-edit-${Date.now()}.json`;
+    a.download = `jamiestra-edit-${Date.now()}.json`;
     a.click();
     URL.revokeObjectURL(url);
     onNotify('Exported timeline project JSON.');
@@ -466,7 +466,7 @@ export function EditorView({
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `loopcast-render-${aspectRatio.replace(':', 'x')}.webm`;
+      a.download = `jamiestra-render-${aspectRatio.replace(':', 'x')}.webm`;
       a.click();
       URL.revokeObjectURL(url);
       setIsExporting(false);

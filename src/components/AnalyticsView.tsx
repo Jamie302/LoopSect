@@ -106,7 +106,7 @@ export function AnalyticsView({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `loopcast-revenue-ledger-${Date.now()}.csv`;
+    a.download = `jamiestra-revenue-ledger-${Date.now()}.csv`;
     a.click();
     URL.revokeObjectURL(url);
     onNotify('Downloaded revenue ledger CSV.');
@@ -233,6 +233,7 @@ export function AnalyticsView({
                     <Area type="monotone" dataKey="youtube" name="YouTube" stroke="#E53935" fill="#E53935" fillOpacity={0.14} strokeWidth={2} />
                     <Area type="monotone" dataKey="tiktok" name="TikTok" stroke="#38BDF8" fill="#38BDF8" fillOpacity={0.1} strokeWidth={2} />
                     <Area type="monotone" dataKey="spotify" name="Spotify" stroke="#22C55E" fill="#22C55E" fillOpacity={0.1} strokeWidth={2} />
+                    <Area type="monotone" dataKey="kick" name="Kick" stroke="#53FC18" fill="#53FC18" fillOpacity={0.08} strokeWidth={2} />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
@@ -341,7 +342,8 @@ export function AnalyticsView({
                     <Tooltip contentStyle={tooltipStyle} />
                     <Bar dataKey="youtube" name="YouTube" stackId="rev" fill="#E53935" />
                     <Bar dataKey="tiktok" name="TikTok" stackId="rev" fill="#38BDF8" />
-                    <Bar dataKey="spotify" name="Spotify" stackId="rev" fill="#22C55E" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="spotify" name="Spotify" stackId="rev" fill="#22C55E" />
+                    <Bar dataKey="kick" name="Kick" stackId="rev" fill="#53FC18" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

@@ -91,7 +91,7 @@ async function ensureUserProfile(
       uid: user.uid,
       displayName: data.displayName || user.displayName || 'Creator',
       email: data.email || user.email || '',
-      channelName: data.channelName || `${user.displayName || 'LoopCast'} Live`,
+      channelName: data.channelName || `${user.displayName || 'Jamiestra'} Live`,
       provider: (data.provider as AuthProviderKind) || detectProviderKind(user, providerHint),
       photoURL: data.photoURL || user.photoURL || undefined,
     };
@@ -111,7 +111,7 @@ async function ensureUserProfile(
     uid: user.uid,
     displayName: cleanDisplayName || 'Creator',
     email: cleanEmail,
-    channelName: cleanChannelName || 'LoopCast Channel',
+    channelName: cleanChannelName || 'Jamiestra Channel',
     provider: cleanProvider,
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
@@ -158,7 +158,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           uid: nextUser.uid,
           displayName: nextUser.displayName || nextUser.email?.split('@')[0] || 'Creator',
           email: nextUser.email || '',
-          channelName: `${nextUser.displayName || 'LoopCast'} Live`,
+          channelName: `${nextUser.displayName || 'Jamiestra'} Live`,
           provider: detectProviderKind(nextUser, 'email'),
           photoURL: nextUser.photoURL || undefined,
         });

@@ -282,7 +282,7 @@ export function StudioView({
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `loopcast-capture-${Date.now()}.webm`;
+        a.download = `jamiestra-capture-${Date.now()}.webm`;
         a.click();
         URL.revokeObjectURL(url);
         onNotify('Broadcast clip saved as WebM.');

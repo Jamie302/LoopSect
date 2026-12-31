@@ -19,7 +19,7 @@ export interface ViewersSnapshot {
   updatedAt: string;
 }
 
-const VALID_PLATFORMS: ViewerPlatform[] = ['youtube', 'tiktok', 'spotify'];
+const VALID_PLATFORMS: ViewerPlatform[] = ['youtube', 'tiktok', 'spotify', 'kick'];
 const MAX_VIEWERS = 10_000_000;
 const MAX_SSE_CLIENTS = 100;
 
@@ -35,6 +35,7 @@ const viewersState: Record<ViewerPlatform, PlatformViewerRecord> =
     youtube: { viewers: 0, isLive: false, source: 'idle', updatedAt: nowIso() },
     tiktok: { viewers: 0, isLive: false, source: 'idle', updatedAt: nowIso() },
     spotify: { viewers: 0, isLive: false, source: 'idle', updatedAt: nowIso() },
+    kick: { viewers: 0, isLive: false, source: 'idle', updatedAt: nowIso() },
   });
 
 const subscribers: Set<Response> = (globalViewersStore.__loopcastViewerSubscribers ??= new Set());
@@ -50,9 +51,13 @@ export function buildViewersSnapshot(
     youtube: override?.youtube ?? viewersState.youtube,
     tiktok: override?.tiktok ?? viewersState.tiktok,
     spotify: override?.spotify ?? viewersState.spotify,
+    kick: override?.kick ?? viewersState.kick,
   };
   const total =
-    platforms.youtube.viewers + platforms.tiktok.viewers + platforms.spotify.viewers;
+    platforms.youtube.viewers +
+    platforms.tiktok.viewers +
+    platforms.spotify.viewers +
+    platforms.kick.viewers;
   return {
     total,
     platforms,
@@ -181,7 +186,7 @@ export function handleUpdateViewers(req: Request, res: Response) {
 
   const platformRaw = typeof body.platform === 'string' ? body.platform.toLowerCase().trim() : '';
   if (!isViewerPlatform(platformRaw)) {
-    res.status(400).json({ error: 'platform must be one of: youtube, tiktok, spotify.' });
+    res.status(400).json({ error: 'platform must be one of: youtube, tiktok, spotify, kick.' });
     return;
   }
 

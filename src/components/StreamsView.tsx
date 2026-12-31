@@ -65,10 +65,11 @@ interface TestResult {
 }
 
 const SOURCE_LABELS: Record<StreamSourceId, string> = {
-  studio: 'LoopCast Studio',
+  studio: 'Jamiestra Studio',
   youtube: 'YouTube Live',
   tiktok: 'TikTok Live',
   spotify: 'Spotify Audio',
+  kick: 'Kick Live',
 };
 
 export function StreamsView({
@@ -143,12 +144,14 @@ export function StreamsView({
     youtube: { id: 'youtube', configured: false, envHint: 'YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET' },
     tiktok: { id: 'tiktok', configured: false, envHint: 'TIKTOK_CLIENT_KEY / TIKTOK_CLIENT_SECRET' },
     spotify: { id: 'spotify', configured: false, envHint: 'SPOTIFY_CLIENT_ID / SPOTIFY_CLIENT_SECRET' },
+    kick: { id: 'kick', configured: false, envHint: 'KICK_CLIENT_ID / KICK_CLIENT_SECRET' },
   });
   const [redirectUri, setRedirectUri] = useState(`${window.location.origin}/auth/callback`);
   const [authStatus, setAuthStatus] = useState<Record<PlatformId, ProviderAuthState>>({
     youtube: { connected: false },
     tiktok: { connected: false },
     spotify: { connected: false },
+    kick: { connected: false },
   });
   const [connectingProvider, setConnectingProvider] = useState<PlatformId | null>(null);
   const [setupHintProvider, setSetupHintProvider] = useState<PlatformId | null>(null);
@@ -412,10 +415,11 @@ export function StreamsView({
               }}
               className="rounded-md border border-[#2C3442] bg-[#0B0D10] px-3 py-1.5 text-xs font-medium text-[#F1F4F8]"
             >
-              <option value="studio">LoopCast Studio</option>
+              <option value="studio">Jamiestra Studio</option>
               <option value="youtube">YouTube Live</option>
               <option value="tiktok">TikTok Live</option>
               <option value="spotify">Spotify Audio</option>
+              <option value="kick">Kick Live</option>
             </select>
           </div>
         </div>
@@ -432,10 +436,11 @@ export function StreamsView({
               onChange={(e) => setLinkFrom(e.target.value as StreamSourceId)}
               className="w-full rounded-md border border-[#2C3442] bg-[#0B0D10] px-2.5 py-2 text-xs text-[#F1F4F8]"
             >
-              <option value="studio">LoopCast Studio</option>
+              <option value="studio">Jamiestra Studio</option>
               <option value="youtube">YouTube Live</option>
               <option value="tiktok">TikTok Live</option>
               <option value="spotify">Spotify Audio</option>
+              <option value="kick">Kick Live</option>
             </select>
           </div>
 
@@ -453,6 +458,7 @@ export function StreamsView({
               <option value="youtube">YouTube Live</option>
               <option value="tiktok">TikTok Live</option>
               <option value="spotify">Spotify Audio</option>
+              <option value="kick">Kick Live</option>
             </select>
           </div>
 
@@ -566,7 +572,7 @@ export function StreamsView({
       </section>
 
       {/* Platform Connection Cards (OAuth + RTMP Keys + Test Link) */}
-      <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {destinations.map((dest) => {
           const isKeyShown = Boolean(revealedKeys[dest.id]);
           const liveNow = isLive && dest.enabled;

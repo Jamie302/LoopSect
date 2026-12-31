@@ -146,7 +146,7 @@ export function PaymentMethodsPanel({
             <CreditCard className="h-4 w-4 text-[#F1F4F8]" />
             <span>{cards.length === 0 ? 'No card saved' : `${cards.length} saved`}</span>
             <span aria-hidden="true">·</span>
-            <span>LoopCast Studio stays free</span>
+            <span>Jamiestra Studio stays free</span>
           </div>
           <h2 className="text-xl font-semibold text-[#F1F4F8]">Payment Card</h2>
           <p className="text-xs text-[#98A2B3]">

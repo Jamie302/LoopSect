@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy &amp; Terms — Jamiestra Studio</title>
+    <meta name="description" content="Privacy Policy and Terms of Use for Jamiestra Studio, a free app developed by Djamila Djibril." />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0;
+        background: #0b0d10;
+        color: #cbd5e1;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.65;
+      }
+      .wrap {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 40px 20px 64px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #232934;
+        margin-bottom: 32px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #f1f4f8;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 16px;
+      }
+      .brand img { width: 36px; height: 36px; border-radius: 8px; }
+      .back {
+        color: #98a2b3;
+        text-decoration: none;
+        font-size: 13px;
+        border: 1px solid #2c3442;
+        padding: 6px 12px;
+        border-radius: 6px;
+      }
+      .back:hover { color: #f1f4f8; background: #171b22; }
+      h1 { color: #f1f4f8; font-size: 28px; margin: 0 0 8px; letter-spacing: -0.02em; }
+      h2 { color: #f1f4f8; font-size: 18px; margin: 28px 0 8px; }
+      p, li { font-size: 14px; }
+      ul { padding-left: 20px; }
+      .meta { color: #98a2b3; font-size: 13px; margin: 0 0 24px; }
+      .card {
+        background: #111419;
+        border: 1px solid #232934;
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin: 16px 0;
+      }
+      code {
+        background: #171b22;
+        color: #f1f4f8;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 13px;
+      }
+      footer {
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid #232934;
+        font-size: 12px;
+        color: #667085;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="brand" href="/">
+          <img src="/pwa-192x192.png" alt="Jamiestra Studio icon" />
+          <span>Jamiestra Studio</span>
+        </a>
+        <a class="back" href="/">Back to App</a>
+      </header>
+
+      <h1>Privacy Policy &amp; Terms of Use</h1>
+      <p class="meta">
+        Developer: Djamila Djibril &middot; Package ID: <code>com.djamiladjibril.jamiestra</code> &middot; Price: Free ($0.00) &middot; Effective: December 29, 2026
+      </p>
+
+      <div class="card">
+        <strong>Summary:</strong> Jamiestra Studio is completely free with no required subscription. Most studio data stays directly in your own browser. We do not sell personal data, and we never store full payment card numbers or CVV codes.
+      </div>
+
+      <h2>1. Data Stored Locally on Your Device</h2>
+      <p>
+        Your scenes, video editor timelines, filter adjustments, broadcast schedules, moderation rules, parental control settings (including a hashed 4-digit PIN), and UI preferences are stored in your browser&rsquo;s <code>localStorage</code>. You can erase this data anytime by clicking <strong>Reset Studio Data</strong> in the app footer or clearing your browser storage.
+      </p>
+
+      <h2>2. Creator Accounts (Optional)</h2>
+      <p>
+        If you choose to create an account or sign in using Google, Microsoft, or email/password, authentication and your basic profile (display name, email address, broadcast channel name, and sign-in provider) are managed through Firebase Authentication and Cloud Firestore so your profile is available across sessions.
+      </p>
+
+      <h2>3. Payment Card Display Profile</h2>
+      <p>
+        Jamiestra Studio is free to download and use. The optional Payment Card form in Settings validates card numbers locally on your device using the Luhn check and saves only non-sensitive display metadata (card brand, last 4 digits, expiration month/year, cardholder name, and billing postal code) in local browser storage. <strong>Full card numbers and CVV security codes are discarded immediately and are never transmitted or stored.</strong>
+      </p>
+
+      <h2>4. Third-Party Platform Links &amp; OAuth</h2>
+      <p>
+        When you link YouTube Live, TikTok Live, or Spotify Audio via OAuth, tokens are kept in server session cookies solely to connect your authorized channels and, when enabled, fetch live concurrent viewer counts. Stream URLs and keys entered in the app remain under your control and are governed by those platforms&rsquo; respective privacy policies and terms.
+      </p>
+
+      <h2>5. Live Viewers API</h2>
+      <p>
+        Viewer counts submitted to or read from <code>/api/viewers</code> are held temporarily in server memory for real-time display and reset automatically whenever the server restarts.
+      </p>
+
+      <h2>6. Camera &amp; Microphone Permissions</h2>
+      <p>
+        Camera and microphone access is requested by your browser only when you explicitly turn on live capture inside the Studio. Media stays on your device unless you actively export a clip or broadcast to a third-party platform.
+      </p>
+
+      <h2>7. Parental Controls &amp; Families</h2>
+      <p>
+        Jamiestra Studio includes built-in Parental Controls with a 4-digit PIN lock, content ratings (G, PG-13, 18+), chat/link/ad blocking, and daily broadcast time limits. Parents or guardians can supervise workspace access directly on the device.
+      </p>
+
+      <h2>8. Data Deletion &amp; Contact</h2>
+      <p>
+        To remove local workspace data, click <strong>Reset Studio Data</strong> in the footer. To request deletion of an optional Firebase creator profile or ask privacy questions, contact the developer, <strong>Djamila Djibril</strong>, using the developer support contact listed on the Jamiestra Studio store page.
+      </p>
+
+      <h2>9. Terms of Use</h2>
+      <ul>
+        <li>Jamiestra Studio is provided free of charge, &ldquo;as is,&rdquo; without warranty of uninterrupted third-party streaming availability.</li>
+        <li>You are responsible for ensuring any audio, video, captions, or graphics you broadcast comply with copyright laws and the rules of YouTube, TikTok, Spotify, or any destination you connect.</li>
+        <li>Do not use the app for unlawful, abusive, or harmful broadcasts.</li>
+      </ul>
+
+      <footer>
+        Jamiestra Studio &middot; Developer: Djamila Djibril &middot; Free, no charge ($0.00)
+      </footer>
+    </div>
+  </body>
+</html>

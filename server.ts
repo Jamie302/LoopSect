@@ -21,7 +21,7 @@ import {
   handleUpdateViewers,
 } from './server/viewersApi.ts';
 
-const VALID_PROVIDERS: OAuthProvider[] = ['spotify', 'youtube', 'tiktok'];
+const VALID_PROVIDERS: OAuthProvider[] = ['spotify', 'youtube', 'tiktok', 'kick'];
 
 function isProvider(val: string): val is OAuthProvider {
   return VALID_PROVIDERS.includes(val as OAuthProvider);
@@ -46,6 +46,16 @@ function getProviderConfig(provider: OAuthProvider) {
       tokenUrl: 'https://oauth2.googleapis.com/token',
       scope: 'https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube',
       envHint: 'YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET',
+    };
+  }
+  if (provider === 'kick') {
+    return {
+      clientId: process.env['KICK_CLIENT_ID'] || '',
+      clientSecret: process.env['KICK_CLIENT_SECRET'] || '',
+      authorizeUrl: 'https://id.kick.com/oauth/authorize',
+      tokenUrl: 'https://id.kick.com/oauth/token',
+      scope: 'user:read channel:read',
+      envHint: 'KICK_CLIENT_ID / KICK_CLIENT_SECRET',
     };
   }
   return {
@@ -234,6 +244,16 @@ app.get(['/auth/callback', '/auth/callback/'], async (req, res) => {
           };
           accountLabel = data.data?.user?.display_name || accountLabel;
         }
+      } else if (provider === 'kick') {
+        const me = await fetch('https://api.kick.com/public/v1/users', {
+          headers: { Authorization: `Bearer ${tokenData.access_token}` },
+        });
+        if (me.ok) {
+          const data = (await me.json()) as {
+            data?: Array<{ name?: string; username?: string }>;
+          };
+          accountLabel = data.data?.[0]?.name || data.data?.[0]?.username || accountLabel;
+        }
       }
     } catch {
       // Keep default label if optional profile fetch fails
@@ -280,6 +300,11 @@ app.get('/api/auth/status', (req, res) => {
       connected: Boolean(providers.tiktok),
       accountLabel: providers.tiktok?.accountLabel,
       connectedAt: providers.tiktok?.connectedAt,
+    },
+    kick: {
+      connected: Boolean(providers.kick),
+      accountLabel: providers.kick?.accountLabel,
+      connectedAt: providers.kick?.connectedAt,
     },
   };
   res.json(summary);
@@ -346,6 +371,9 @@ app.post('/api/streams/test-link', (req, res) => {
   if (platform === 'youtube' && bitrateKbps < 2500) {
     warnings.push('YouTube 1080p HD works best at 4,500–6,000 kbps.');
   }
+  if (platform === 'kick' && bitrateKbps < 2500) {
+    warnings.push('Kick 1080p HD recommends 4,500–8,000 kbps.');
+  }
 
   const ready = protocolOk && streamKey.length >= 6 && warnings.length === 0;
   res.json({
@@ -385,7 +413,7 @@ async function startServer() {
     });
   }
   app.listen(port, '0.0.0.0', () => {
-    console.log(`LoopCast server listening on http://0.0.0.0:${port}`);
+    console.log(`Jamiestra server listening on http://0.0.0.0:${port}`);
   });
 }
 

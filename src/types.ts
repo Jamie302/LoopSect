@@ -1,4 +1,4 @@
-export type ViewId = 'studio' | 'editor' | 'streams' | 'moderation' | 'analytics' | 'account';
+export type ViewId = 'studio' | 'editor' | 'streams' | 'moderation' | 'analytics' | 'account' | 'wiki';
 
 export type AspectRatio = '16:9' | '9:16' | '1:1';
 
@@ -15,7 +15,7 @@ export type TransitionType = 'cut' | 'crossfade' | 'dip_black' | 'zoom' | 'slide
 
 export type TextStylePreset = 'bold_outline' | 'lower_third' | 'minimal' | 'kinetic';
 
-export type PlatformId = 'youtube' | 'tiktok' | 'spotify';
+export type PlatformId = 'youtube' | 'tiktok' | 'spotify' | 'kick';
 
 export interface FilterSettings {
   preset: FilterPresetId;

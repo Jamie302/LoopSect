@@ -45,7 +45,7 @@ export const PWAInstallButton: React.FC = () => {
             <div className="w-full max-w-sm rounded-lg border border-[#2C3442] bg-[#111419] p-5 space-y-4 shadow-2xl">
               <div className="flex items-start justify-between gap-3">
                 <h2 id="ios-install-title" className="text-sm font-semibold text-[#F1F4F8]">
-                  Install LoopCast Studio
+                  Install Jamiestra Studio
                 </h2>
                 <button
                   type="button"
